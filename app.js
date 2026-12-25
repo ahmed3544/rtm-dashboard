@@ -228,7 +228,7 @@
     });
     var step = Math.max(1, Math.ceil(n / 7));
     labels.forEach(function (lab, i) {
-      if (i % step && i !== n - 1) return;
+      if ((n - 1 - i) % step) return;
       svg += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="8.5" fill="#8ea3c4">' + esc(lab) + '</text>';
     });
     svg += '</svg>';
@@ -346,6 +346,7 @@
       $('#tableCard').innerHTML = '<div class="empty"><b>مفيش بيانات في الفترة دي</b>غيّر الفلاتر أو استورد ملفات جديدة</div>';
       return;
     }
+    var compact = window.innerWidth < 560;
     var rows = v.rows.slice().sort(function (a, b) {
       var ma = v.medals.get(a.code) || {}, mb = v.medals.get(b.code) || {};
       return (mb.gold - ma.gold) || (mb.silver - ma.silver) || (mb.bronze - ma.bronze) || (b.trials - a.trials);
@@ -353,24 +354,30 @@
     var body = rows.map(function (r, i) {
       var a = data.agents[r.code] || {};
       var m = v.medals.get(r.code);
-      return '<tr>' +
-        '<td><span class="rank-badge' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span></td>' +
-        '<td class="name">' + esc(a.name || r.code) + '<span class="code">' + esc(r.code) + ' · ' + r.days + ' يوم</span></td>' +
-        '<td>' + (medalSet(m) || '<span class="dim">—</span>') + '</td>' +
-        '<td class="num">' + fmtNum(r.trials) + '</td>' +
-        '<td class="num">' + fmtNum(r.answered) + '</td>' +
-        '<td class="num">' + fmtPct(r.answerRate, 0) + '</td>' +
-        '<td class="num">' + fmtClock(r.aht) + '</td>' +
-        '<td class="num">' + fmtDur(r.tht) + '</td>' +
-        '<td class="num">' + fmtPct(r.util) + '</td>' +
-        '</tr>';
+      var cells = [
+        '<td><span class="rank-badge' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span></td>',
+        '<td class="name">' + esc(a.name || r.code) + '<span class="code">' + esc(r.code) + ' · ' + r.days + ' يوم</span></td>',
+        '<td>' + (medalSet(m) || '<span class="dim">—</span>') + '</td>',
+        '<td class="num">' + fmtNum(r.trials) + '</td>'
+      ];
+      if (!compact) {
+        cells.push('<td class="num">' + fmtNum(r.answered) + '</td>');
+        cells.push('<td class="num">' + fmtPct(r.answerRate, 0) + '</td>');
+        cells.push('<td class="num">' + fmtClock(r.aht) + '</td>');
+      }
+      cells.push('<td class="num">' + fmtDur(r.tht) + '</td>');
+      cells.push('<td class="num">' + fmtPct(r.util) + '</td>');
+      return '<tr>' + cells.join('') + '</tr>';
     }).join('');
+
+    var head = ['<th>#</th>', '<th>الموظف</th>', '<th>النجوم</th>', '<th>Total Trials</th>'];
+    if (!compact) head.push('<th>مجاب</th>', '<th>نسبة الرد</th>', '<th>AHT</th>');
+    head.push('<th>THT</th>', '<th>Utilisation</th>');
+
     $('#tableCard').innerHTML =
       '<div class="card-title"><h3>ترتيب الفريق</h3><span>' + rows.length + ' موظف</span></div>' +
-      '<p class="hint" style="margin:-4px 0 8px">🥇 أعلى Total Trials · 🥈 أعلى Utilisation · 🥉 أعلى THT — والتعادل بياخد نفس النجمة.</p>' +
-      '<div class="table-wrap"><table><thead><tr>' +
-      '<th>#</th><th>الموظف</th><th>النجوم</th><th>Total Trials</th><th>مجاب</th><th>نسبة الرد</th><th>AHT</th><th>THT</th><th>Utilisation</th>' +
-      '</tr></thead><tbody>' + body + '</tbody></table></div>';
+      '<p class="hint legend-hint">' + medalIcon('gold') + ' أعلى Total Trials · ' + medalIcon('silver') + ' أعلى Utilisation · ' + medalIcon('bronze') + ' أعلى THT — والتعادل بياخد نفس النجمة.</p>' +
+      '<div class="table-wrap"><table><thead><tr>' + head.join('') + '</tr></thead><tbody>' + body + '</tbody></table></div>';
   }
 
   /* --------------------------------------------------------------- filters */

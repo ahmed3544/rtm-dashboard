@@ -290,7 +290,10 @@ details.agents summary::after { content: "▾"; color: var(--muted); }
 
 /* ----------------------------------------------------------------- table */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 360px; }
+.legend-hint { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; margin: -6px 0 10px; }
+.legend-hint .medal { width: 13px; height: 13px; }
+.legend-hint .medal svg { width: 13px; height: 13px; }
 thead th {
   text-align: start;
   font-weight: 600;
