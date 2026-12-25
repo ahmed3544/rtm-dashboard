@@ -322,6 +322,23 @@ td .code { color: var(--muted); font-size: 11px; font-weight: 500; display: bloc
 .num { font-variant-numeric: tabular-nums; }
 .dim { color: var(--muted); }
 
+/* rank list (mobile) */
+.rank-list { display: grid; gap: 8px; }
+.rank-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+.rank-main { min-width: 0; }
+.rank-name { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+.rank-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; font-size: 11.5px; color: var(--muted); }
+.rank-meta b { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 700; }
+
 /* ----------------------------------------------------------------- modal */
 .modal {
   position: fixed;

@@ -360,23 +360,39 @@
         '<td>' + (medalSet(m) || '<span class="dim">—</span>') + '</td>',
         '<td class="num">' + fmtNum(r.trials) + '</td>'
       ];
-      if (!compact) {
-        cells.push('<td class="num">' + fmtNum(r.answered) + '</td>');
-        cells.push('<td class="num">' + fmtPct(r.answerRate, 0) + '</td>');
-        cells.push('<td class="num">' + fmtClock(r.aht) + '</td>');
-      }
+      cells.push('<td class="num">' + fmtNum(r.answered) + '</td>');
+      cells.push('<td class="num">' + fmtPct(r.answerRate, 0) + '</td>');
+      cells.push('<td class="num">' + fmtClock(r.aht) + '</td>');
       cells.push('<td class="num">' + fmtDur(r.tht) + '</td>');
       cells.push('<td class="num">' + fmtPct(r.util) + '</td>');
       return '<tr>' + cells.join('') + '</tr>';
     }).join('');
 
-    var head = ['<th>#</th>', '<th>الموظف</th>', '<th>النجوم</th>', '<th>Total Trials</th>'];
-    if (!compact) head.push('<th>مجاب</th>', '<th>نسبة الرد</th>', '<th>AHT</th>');
-    head.push('<th>THT</th>', '<th>Utilisation</th>');
+    var legend = '<p class="hint legend-hint">' + medalIcon('gold') + ' أعلى Total Trials · ' + medalIcon('silver') + ' أعلى Utilisation · ' + medalIcon('bronze') + ' أعلى THT — والتعادل بياخد نفس النجمة.</p>';
 
+    if (compact) {
+      var list = rows.map(function (r, i) {
+        var a = data.agents[r.code] || {};
+        var m = v.medals.get(r.code);
+        return '<div class="rank-item">' +
+          '<span class="rank-badge' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span>' +
+          '<div class="rank-main">' +
+          '<div class="rank-name">' + esc(a.name || r.code) + ' ' + (medalSet(m) || '') + '</div>' +
+          '<div class="rank-meta">' +
+          '<span><b>' + fmtNum(r.trials) + '</b> Trials</span>' +
+          '<span><b>' + fmtDur(r.tht) + '</b> THT</span>' +
+          '<span><b>' + fmtPct(r.util) + '</b> Util</span>' +
+          '</div></div></div>';
+      }).join('');
+      $('#tableCard').innerHTML =
+        '<div class="card-title"><h3>ترتيب الفريق</h3><span>' + rows.length + ' موظف</span></div>' + legend +
+        '<div class="rank-list">' + list + '</div>';
+      return;
+    }
+
+    var head = ['<th>#</th>', '<th>الموظف</th>', '<th>النجوم</th>', '<th>Total Trials</th>', '<th>مجاب</th>', '<th>نسبة الرد</th>', '<th>AHT</th>', '<th>THT</th>', '<th>Utilisation</th>'];
     $('#tableCard').innerHTML =
-      '<div class="card-title"><h3>ترتيب الفريق</h3><span>' + rows.length + ' موظف</span></div>' +
-      '<p class="hint legend-hint">' + medalIcon('gold') + ' أعلى Total Trials · ' + medalIcon('silver') + ' أعلى Utilisation · ' + medalIcon('bronze') + ' أعلى THT — والتعادل بياخد نفس النجمة.</p>' +
+      '<div class="card-title"><h3>ترتيب الفريق</h3><span>' + rows.length + ' موظف</span></div>' + legend +
       '<div class="table-wrap"><table><thead><tr>' + head.join('') + '</tr></thead><tbody>' + body + '</tbody></table></div>';
   }
 
