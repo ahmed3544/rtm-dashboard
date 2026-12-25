@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>لوحة RTM</title>
+<meta name="theme-color" content="#0a1120" />
+<meta name="description" content="لوحة متابعة أداء الفريق — محاولات، رد، AHT، THT، Utilisation" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232dd4bf'/%3E%3Cpath d='M8 22V14M14 22V10M20 22V17M26 22V12' stroke='%230a1120' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M7 23V14M13 23V9M19 23V17M25 23V11" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+    </span>
+    <div class="brand-text">
+      <h1>لوحة RTM</h1>
+      <p id="brandSub">متابعة أداء الفريق</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="btnTheme" title="تبديل الوضع" aria-label="تبديل الوضع">
+      <svg viewBox="0 0 24 24" class="ico-moon"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" class="ico-sun"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+    <button class="btn primary" id="btnImport">
+      <svg viewBox="0 0 24 24" class="btn-ico"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      استيراد الملفات
+    </button>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <section class="filters card" id="filters"></section>
+  <section class="kpis" id="kpis"></section>
+  <section class="mini-stats" id="miniStats"></section>
+  <section class="grid" id="charts"></section>
+  <section class="card table-card" id="tableCard"></section>
+  <footer class="foot">
+    <span>البيانات محسوبة في المتصفح من ملفات PSE — مفيش حاجة بتتبعت لأي سيرفر.</span>
+  </footer>
+</main>
+
+<!-- import modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-head">
+      <h2 id="modalTitle">استيراد ملفات PSE</h2>
+      <button class="icon-btn" id="btnCloseModal" aria-label="إغلاق">✕</button>
+    </header>
+    <p class="hint">اختار التلات ملفات اللي بتنزلها من السيستم: <b>CDR</b> (المكالمات) و <b>Agent Login Activity</b> و <b>Utilization</b>. الملف بيتعرف على نوعه لوحده.</p>
+    <div class="drop" id="drop">
+      <svg viewBox="0 0 24 24" class="drop-ico"><path d="M12 15V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>اسحب الملفات هنا أو اضغط للاختيار</span>
+      <input type="file" id="fileInput" accept=".csv,.txt,text/csv,text/plain" multiple hidden />
+    </div>
+    <div id="importResult" class="import-result"></div>
+    <footer class="modal-foot">
+      <button class="btn" id="btnSample">رجوع للبيانات التجريبية</button>
+      <button class="btn primary" id="btnSave" disabled>حفظ البيانات</button>
+    </footer>
+  </div>
+</div>
+
+<script src="parser.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
